@@ -1,223 +1,153 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<link rel="manifest" href="manifest.json">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#10121c">
-<title>موج | پخش آنلاین</title>
-<style>
-:root{color-scheme:dark;--bg:#10121c;--panel:#191c29;--muted:#9a9db1;--text:#f6f5fb;--purple:#a78bfa;--pink:#f472b6;--green:#59e1ae;--line:#2d3040}
-*{box-sizing:border-box} body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 78% 5%,#342555 0,transparent 34%),radial-gradient(ellipse at 14% 94%,#21343a 0,transparent 30%),var(--bg);color:var(--text);font-family:Tahoma,"Segoe UI",sans-serif;display:grid;place-items:center;padding:28px}
-main{width:min(100%,760px)} 
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>504 Gateway Timeout</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Tahoma', sans-serif;
+            background-color: #f7f9fc;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            justify-content: center;
+            align-items: center;
+        }
 
-/* Modern Centered Overlay Style */
-.offline-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(10, 12, 20, 0.85);backdrop-filter:blur(10px);z-index:9999;display:none;place-items:center;padding:20px}
-.offline-overlay.show{display:grid}
-.offline-modal{background:linear-gradient(145deg, #281822, #181b26);border:1px solid #ff475755;border-radius:24px;padding:36px 32px;max-width:440px;width:100%;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,0.6);animation:scaleIn 0.25s ease-out}
-@keyframes scaleIn{from{transform:scale(0.9);opacity:0}to{transform:scale(1);opacity:1}}
-.offline-icon{width:64px;height:64px;margin:0 auto 18px;border-radius:20px;background:#ff475720;color:#ff4757;display:grid;place-items:center;font-size:28px}
-.offline-modal h2{margin:0 0 12px;font-size:20px;color:#fff}
-.offline-modal p{margin:0;color:var(--muted);font-size:14px;line-height:1.8}
+        .error-container {
+            text-align: center;
+            max-width: 600px;
+            padding: 20px;
+        }
 
-.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}.brand{display:flex;gap:12px;align-items:center;font-size:19px;font-weight:800;letter-spacing:.2px}.brand-icon{width:43px;height:43px;border-radius:15px;background:linear-gradient(140deg,var(--purple),var(--pink));display:grid;place-items:center;box-shadow:0 8px 30px #a78bfa44}.brand-icon svg{width:23px}.eyebrow{color:var(--muted);font-size:12px;letter-spacing:.3px}.live-badge{border:1px solid #ffffff20;background:#ffffff09;border-radius:20px;padding:9px 13px;color:#d7d4e4;font-size:12px;display:flex;align-items:center;gap:8px}.dot{width:8px;height:8px;border-radius:50%;background:#686b79}.dot.on{background:var(--green);box-shadow:0 0 12px var(--green)}
-.card{background:linear-gradient(145deg,#202333ed,#171a26f5);border:1px solid #ffffff12;border-radius:27px;padding:clamp(22px,5vw,42px);box-shadow:0 25px 80px #0005;backdrop-filter:blur(18px)}.hero{text-align:center}.art{width:156px;height:156px;margin:0 auto 24px;border-radius:30px;background:linear-gradient(145deg,#362354,#171d30);border:1px solid #ffffff19;display:grid;place-items:center;position:relative;overflow:hidden;box-shadow:0 16px 45px #0005}.art:before,.art:after{content:"";position:absolute;border:1px solid #ffffff15;border-radius:50%;width:185px;height:185px}.art:after{width:225px;height:225px}.equalizer{display:flex;align-items:center;gap:6px;height:58px;z-index:1}.equalizer i{display:block;width:6px;height:20px;border-radius:5px;background:linear-gradient(var(--pink),var(--purple));opacity:.85}.playing .equalizer i{animation:wave .85s ease-in-out infinite alternate}.equalizer i:nth-child(2){animation-delay:-.55s}.equalizer i:nth-child(3){animation-delay:-.2s}.equalizer i:nth-child(4){animation-delay:-.7s}.equalizer i:nth-child(5){animation-delay:-.35s}@keyframes wave{to{height:55px}}h1{font-size:clamp(24px,4vw,32px);margin:0 0 8px}.subtitle{color:var(--muted);font-size:14px;margin:0}.divider{height:1px;background:var(--line);margin:28px 0}.field-label{display:block;font-size:13px;color:#d7d7e1;margin:0 0 10px}.url-row{display:flex;gap:10px}.url-input{min-width:0;flex:1;background:#11141f;border:1px solid #343748;border-radius:13px;padding:14px 15px;color:white;font:13px Tahoma,sans-serif;outline:none;direction:ltr;text-align:left}.url-input:focus{border-color:var(--purple);box-shadow:0 0 0 3px #a78bfa20}.url-input::placeholder{color:#74788d}.hint{color:#898da2;font-size:11px;line-height:1.8;margin:10px 2px 0}
+        .error-code {
+            font-size: 120px;
+            font-weight: bold;
+            color: #e74c3c;
+            margin: 0;
+            line-height: 1;
+        }
 
-/* Station Quick List Style */
-.stations-list{margin-top:18px;display:flex;flex-direction:column;gap:8px}
-.station-item{display:flex;align-items:center;justify-content:space-between;background:#141722;border:1px solid #ffffff0a;border-radius:12px;padding:10px 14px;font-size:13px;transition:.15s}
-.station-item:hover{border-color:var(--purple);background:#1a1e2d}
-.station-info{display:flex;flex-direction:column;gap:3px}
-.station-name{font-weight:bold;color:#f1f0f7}
-.station-url-text{font-size:11px;color:var(--muted);direction:ltr;text-align:right}
-.copy-use-btn{background:#292c3a;color:var(--purple);border:1px solid #ffffff12;border-radius:8px;padding:6px 12px;font:700 11px Tahoma,sans-serif;cursor:pointer;transition:.15s;white-space:nowrap}
-.copy-use-btn:hover{background:var(--purple);color:white}
+        .error-title {
+            font-size: 28px;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
 
-.controls{display:flex;justify-content:center;align-items:center;gap:14px;margin:28px 0 22px}.btn{border:0;border-radius:14px;padding:13px 20px;font:700 14px Tahoma,sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:9px;transition:.18s;white-space:nowrap}.btn:hover{transform:translateY(-1px);filter:brightness(1.08)}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;filter:none}.primary{background:linear-gradient(120deg,#9b7afa,#c16ddb);color:white;min-width:150px;box-shadow:0 8px 23px #9b7afa30}.secondary{background:#292c3a;color:#eeeeF7;border:1px solid #ffffff12}.record{background:#34202d;color:#ffb6cf;border:1px solid #f472b633}.record.active{background:#5a2030;color:#fff;animation:pulse 1.5s infinite}@keyframes pulse{50%{box-shadow:0 0 0 6px #f472b622}}.status{min-height:22px;text-align:center;color:#b3b5c5;font-size:12px}.status.error{color:#ff9eac}.status.success{color:var(--green)}.record-panel{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#11141f;border:1px solid #ffffff0c;border-radius:14px;padding:13px 16px;margin-top:18px}.record-info{display:flex;align-items:center;gap:10px;font-size:12px;color:#c7c7d4}.rec-dot{width:9px;height:9px;border-radius:50%;background:#606373}.rec-dot.active{background:#ff577e;box-shadow:0 0 12px #ff577e}.timer{direction:ltr;color:#f1d1dd;font-variant-numeric:tabular-nums;font-size:13px}.download{color:#d8caff;text-decoration:none;font-size:12px;font-weight:bold;white-space:nowrap}.download.disabled{opacity:.35;pointer-events:none}.footnote{margin:17px 2px 0;color:#777b90;font-size:10px;line-height:1.8}
+        .error-description {
+            font-size: 16px;
+            color: #7f8c8d;
+            line-height: 1.6;
+            margin-bottom: 40px;
+        }
 
-.footer{text-align:center;color:#8d91a8;font-size:12px;margin-top:22px;line-height:1.8;padding:8px 0;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
-.footer a{color:var(--purple);text-decoration:none;transition:.15s;display:inline-flex;align-items:center;gap:5px}
-.footer a:hover{color:var(--pink);text-decoration:underline}
-.footer img{width:16px;height:16px;border-radius:3px;vertical-align:middle}
+        /* بخش اطلاعات پایین صفحه */
+        .footer-info {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            padding: 15px 0;
+            font-size: 13px;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            direction: ltr; /* اطلاعات فنی معمولا چپ به راست بهتر نمایش داده می‌شوند */
+        }
 
-svg{width:18px;height:18px;fill:currentColor}@media(max-width:520px){body{padding:17px}.top{margin-bottom:18px}.live-badge{font-size:10px;padding:8px}.url-row{flex-direction:column}.url-input{width:100%}.controls{gap:8px}.btn{padding:12px 13px;font-size:12px}.primary{min-width:120px}.record-panel{flex-wrap:wrap}.art{width:138px;height:138px}}
-</style>
+        .info-item {
+            display: flex;
+            align-items: center;
+        }
+
+        .info-label {
+            font-weight: bold;
+            color: #bdc3c7;
+            margin-left: 5px;
+        }
+
+        .info-value {
+            color: #fff;
+        }
+
+        /* انیمیشن ساده برای جذابیت */
+        .error-code {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+    </style>
 </head>
 <body>
 
-<!-- Offline & Maintenance Overlay Modal -->
-<div class="offline-overlay" id="offlineOverlay">
-  <div class="offline-modal" dir="rtl">
-    <div class="offline-icon" id="modalIcon">⚠️</div>
-    <h2 id="modalTitle">خطای اتصال</h2>
-    <p id="modalDesc">لطفا اتصال اینترنت خود را بررسی کنید</p>
-  </div>
-</div>
-
-<main>
-  <header class="top"><div class="brand"><span class="brand-icon"><svg viewBox="0 0 24 24"><path d="M4 10v4h3l5 4V6l-5 4H4zm11.5 2a4.5 4.5 0 0 0-2.5-4.03v8.05a4.5 4.5 0 0 0 2.5-4.02zM13 3.23v2.06a7 7 0 0 1 0 13.42v2.06a9 9 0 0 0 0-17.54z"/></svg></span><span>موج <span class="eyebrow" style="display:block;margin-top:3px">پخش آنلاین شما</span></span></div><div class="live-badge"><span class="dot" id="liveDot"></span><span id="liveText">آمادهٔ پخش</span></div></header>
-  <section class="card">
-    <div class="hero" id="hero">
-      <div class="art"><div class="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div>
-      <h1>همیشه روی موج</h1><p class="subtitle">پخش آنلاین را گوش کنید و از لحظه‌هایش لذت کنید</p>
-    </div>
-    <div class="divider"></div>
-    <label class="field-label" for="streamUrl">آدرس مستقیم پخش زنده</label>
-    <div class="url-row"><input class="url-input" id="streamUrl" type="url" inputmode="url" placeholder="https://example.com/live.mp3" autocomplete="off"><button class="btn secondary" id="loadBtn" type="button">اعمال آدرس</button></div>
-    <p class="hint">لینک مستقیم استریم رادیو را وارد کنید یا از لیست ایستگاه‌های زیر یکی را انتخاب کنید:</p>
-
-    <!-- Stations Quick List -->
-    <div class="stations-list" id="stationsList">
-      <div class="station-item">
-        <div class="station-info">
-          <span class="station-name">اهنگ های قدیمی (Old Musics)</span>
-          <span class="station-url-text">https://radio.xgaming.ir/listen/old</span>
-        </div>
-        <button class="copy-use-btn" data-url="https://radio.xgaming.ir/listen/old" type="button">پخش</button>
-      </div>
-      <div class="station-item">
-        <div class="station-info">
-          <span class="station-name">اهنگ رپ (music Rap)</span>
-          <span class="station-url-text">https://radio.xgaming.ir/listen/aslerap</span>
-        </div>
-        <button class="copy-use-btn" data-url="https://radio.xgaming.ir/listen/aslerap" type="button">پخش</button>
-      </div>
-      <div class="station-item">
-        <div class="station-info">
-          <span class="station-name">اهنگ لوفای (music Lofi)</span>
-          <span class="station-url-text">https://radio.xgaming.ir/listen/station-lo-fi-music</span>
-        </div>
-        <button class="copy-use-btn" data-url="https://radio.xgaming.ir/listen/station-lo-fi-music" type="button">پخش</button>
-      </div>
-      <div class="station-item">
-        <div class="station-info">
-          <span class="station-name">اهنگ بندری (music bandari)</span>
-          <span class="station-url-text">https://radio.xgaming.ir/listen/bandari</span>
-        </div>
-        <button class="copy-use-btn" data-url="https://radio.xgaming.ir/listen/bandari" type="button">پخش</button>
-      </div>
-      <div class="station-item">
-        <div class="station-info">
-          <span class="station-name">اهنگ شمالی (music shomali)</span>
-          <span class="station-url-text">https://xgaming.ir/radio/stream/station-shomali</span>
-        </div>
-        <button class="copy-use-btn" data-url="https://xgaming.ir/radio/stream/station-shomali" type="button">پخش</button>
-      </div>
-      <div class="station-item">
-        <div class="station-info">
-          <span class="station-name">فاما ریمیکس (famaremix)</span>
-          <span class="station-url-text">https://radio.xgaming.ir/listen/famaremix</span>
-        </div>
-        <button class="copy-use-btn" data-url="https://radio.xgaming.ir/listen/famaremix" type="button"> پخش</button>
-      </div>
-      <div class="station-item">
-        <div class="station-info">
-          <span class="station-name">اهنگ ملودی (music melody)</span>
-          <span class="station-url-text">https://radio.xgaming.ir/listen/melody</span>
-        </div>
-        <button class="copy-use-btn" data-url="https://radio.xgaming.ir/listen/melody" type="button"> پخش</button>
-      </div>
-      <div class="station-item">
-        <div class="station-info">
-          <span class="station-name">اهنگ ارامش بخش (music calm)</span>
-          <span class="station-url-text">https://xgaming.ir/radio/stream/calm</span>
-        </div>
-        <button class="copy-use-btn" data-url="https://xgaming.ir/radio/stream/calm" type="button"> پخش</button>
-      </div>
+    <div class="error-container">
+        <h1 class="error-code">504</h1>
+        <h2 class="error-title">Gateway Timeout</h2>
+        <p class="error-description">
+            متأسفانه درخواست شما به دلیل پاسخ ندادن سرور مقصد با خطا مواجه شد. <br>
+            این مشکل معمولاً به دلیل شلوغی سرور یا مشکلات شبکه رخ می‌دهد. لطفاً لحظاتی دیگر دوباره تلاش کنید.
+        </p>
     </div>
 
-    <audio id="audio" preload="none" crossorigin="anonymous"></audio>
-    <div class="controls">
-      <button class="btn primary" id="playBtn" type="button"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><span>پخش آنلاین</span></button>
-      <button class="btn secondary" id="stopBtn" type="button" disabled><svg viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></svg><span>توقف</span></button>
-      <button class="btn record" id="recordBtn" type="button" disabled><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/></svg><span>ضبط زنده</span></button>
+    <div class="footer-info">
+        <div class="info-item">
+            <span class="info-label">IP:</span>
+            <span id="user-ip" class="info-value">Loading...</span>
+        </div>
+        <div class="info-item">
+            <span class="info-label">Error:</span>
+            <span class="info-value">HTTP_GATEWAY_TIMEOUT</span>
+        </div>
+        <div class="info-item">
+            <span class="info-label">Date:</span>
+            <span id="current-date" class="info-value">--/--/--</span>
+        </div>
+        <div class="info-item">
+            <span class="info-label">Time:</span>
+            <span id="current-time" class="info-value">--:--:--</span>
+        </div>
     </div>
-    <div class="status" id="status" role="status" aria-live="polite">برای شروع، آدرس مستقیم استریم را وارد کنید یا روی گزینه بزنید.</div>
-    <div class="record-panel"><div class="record-info"><span class="rec-dot" id="recDot"></span><span id="recLabel">ضبط آغاز نشده</span><span class="timer" id="timer">00:00</span></div><a class="download disabled" id="downloadLink" href="#" download>دانلود فایل ضبط‌شده ↓</a></div>
-    <p class="footnote">ضبط در مرورگر شما انجام می‌شود و روی سرور ذخیره نمی‌شود. ضبط صدا به پشتیبانی مرورگر و مجوزهای CORS استریم وابسته است.</p>
-  </section>
-  <footer class="footer">
-    <span>تمامی حقوق سایت برای NG_Land محفوظ است</span>
-    <span>|</span>
-    <span>ارتباط با ما:</span>
-    <a href="https://rubika.ir/joing/+BBGAGJDHJ0SVGUNWTSUOTVSIRBCALFUF" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" style="vertical-align:middle;margin-left:3px;"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27-.02-.12.03-1.98 1.26-5.59 3.7-.53.36-1.01.54-1.44.53-.47-.01-1.37-.26-2.03-.48-.82-.27-1.47-.42-1.41-.89.03-.25.38-.51 1.05-.78 4.11-1.79 6.85-2.97 8.22-3.54 3.91-1.63 4.72-1.91 5.25-1.92.12 0 .39.03.56.17.15.12.19.28.21.4-.02.13-.01.37-.03.57z"/></svg>
-      گپ روبیکا
-    </a>
-  </footer>
-</main>
-<script>
-(()=>{
- const audio=document.getElementById('audio'), urlInput=document.getElementById('streamUrl');
- const playBtn=document.getElementById('playBtn'),stopBtn=document.getElementById('stopBtn'),recordBtn=document.getElementById('recordBtn'),loadBtn=document.getElementById('loadBtn');
- const status=document.getElementById('status'),liveDot=document.getElementById('liveDot'),liveText=document.getElementById('liveText'),hero=document.getElementById('hero');
- const recDot=document.getElementById('recDot'),recLabel=document.getElementById('recLabel'),timerEl=document.getElementById('timer'),downloadLink=document.getElementById('downloadLink');
- const offlineOverlay=document.getElementById('offlineOverlay'), modalTitle=document.getElementById('modalTitle'), modalDesc=document.getElementById('modalDesc'), modalIcon=document.getElementById('modalIcon');
- 
- // =====================================================================
- // تنظیمات حالت تعمیر و بروزرسانی (Maintenance Mode)
- // هر زمان خواستید سایت را برای آپدیت ببندید، این را روی true بگذارید:
- // =====================================================================
- const MAINTENANCE_MODE = false; 
 
- function updateOnlineStatus(){
-  if(MAINTENANCE_MODE){
-   modalIcon.textContent = '🛠️';
-   modalTitle.textContent = 'بروزرسانی سایت';
-   modalDesc.innerHTML = 'متاسفم سایت موقتا خاموش یا برای اپدیت از دسترس خارج شد<br>لطفا کمی صبر کنید و دوباره تلاش کنید';
-   offlineOverlay.classList.add('show');
-  } else if(!navigator.onLine){
-   modalIcon.textContent = '⚠️';
-   modalTitle.textContent = 'خطای اتصال';
-   modalDesc.textContent = 'لطفا اتصال اینترنت خود را بررسی کنید';
-   offlineOverlay.classList.add('show');
-  } else {
-   offlineOverlay.classList.remove('show');
-  }
- }
+    <script>
+        // دریافت IP واقعی کاربر
+        fetch('https://api.ipify.org?format=json')
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('user-ip').textContent = data.ip;
+            })
+            .catch(() => {
+                document.getElementById('user-ip').textContent = "Unknown";
+            });
 
- window.addEventListener('online', updateOnlineStatus);
- window.addEventListener('offline', updateOnlineStatus);
- updateOnlineStatus();
+        // نمایش تاریخ و زمان لحظه‌ای
+        function updateDateTime() {
+            const now = new Date();
+            
+            // فرمت تاریخ (شمسی یا میلادی بر اساس تنظیمات سیستم، اینجا میلادی استاندارد می‌گذاریم)
+            const dateOptions = { year: 'numeric', month: '2-digit', day: '2-digit' };
+            const dateString = now.toLocaleDateString('en-GB', dateOptions);
+            
+            // فرمت زمان
+            const timeString = now.toLocaleTimeString('en-GB');
 
- let recorder=null,chunks=[],recordStarted=0,timerInterval=null,recording=false,objectUrl=null;
- function message(text,type=''){status.textContent=text;status.className='status'+(type?' '+type:'')}
- function applyUrl(){const raw=urlInput.value.trim(); if(!raw){message('ابتدا آدرس مستقیم استریم را وارد کنید.','error');return false} try{const u=new URL(raw);if(!['http:','https:'].includes(u.protocol))throw new Error(); audio.src=u.href; audio.load();message('آدرس استریم ثبت شد؛ برای شنیدن دکمهٔ پخش را بزنید.','success');return true}catch(e){message('آدرس معتبر نیست؛ یک لینک مستقیم HTTP یا HTTPS وارد کنید.','error');return false}}
- loadBtn.addEventListener('click',applyUrl);
- urlInput.addEventListener('keydown',e=>{if(e.key==='Enter'){applyUrl();play()}});
+            document.getElementById('current-date').textContent = dateString;
+            document.getElementById('current-time').textContent = timeString;
+        }
 
- // Station Quick Select & Play Buttons
- document.querySelectorAll('.copy-use-btn').forEach(btn=>{
-  btn.addEventListener('click',()=>{
-   const streamUrl = btn.getAttribute('data-url');
-   urlInput.value = streamUrl;
-   applyUrl();
-   play();
-  });
- });
+        // آپدیت کردن زمان هر ثانیه
+        setInterval(updateDateTime, 1000);
+        updateDateTime(); // فراخوانی اولیه
+    </script>
 
- async function play(){if(!audio.src&&!applyUrl())return;try{await audio.play()}catch(e){message('پخش آغاز نشد. لینک مستقیم را بررسی کنید.','error')}}
- playBtn.addEventListener('click',play);
- stopBtn.addEventListener('click',()=>{audio.pause();audio.currentTime=0;liveDot.classList.remove('on');liveText.textContent='متوقف';hero.classList.remove('playing');stopBtn.disabled=true;message('پخش متوقف شد.')});
- audio.addEventListener('playing',()=>{liveDot.classList.add('on');liveText.textContent='در حال پخش';hero.classList.add('playing');stopBtn.disabled=false;recordBtn.disabled=false;message('اتصال برقرار شد؛ در حال پخش زنده.','success')});
- audio.addEventListener('waiting',()=>message('در انتظار دریافت لینک صوتی…'));
- audio.addEventListener('error',()=>{liveDot.classList.remove('on');liveText.textContent='خطای اتصال';hero.classList.remove('playing');recordBtn.disabled=true;message('دریافت استریم ناموفق بود.','error')});
- function formatTime(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
- function stopRecording(){if(recorder&&recorder.state==='recording')recorder.stop()}
- recordBtn.addEventListener('click',()=>{
-  if(recording){stopRecording();return}
-  const capture=audio.captureStream||audio.mozCaptureStream;
-  if(!window.MediaRecorder||!capture){message('مرورگر شما ضبط زنده را پشتیبانی نمی‌کند.','error');return}
-  try{
-   const stream=capture.call(audio); if(!stream.getAudioTracks().length){message('جریان صوتی در دسترس نیست.','error');return}
-   const mime=['audio/webm;codecs=opus','audio/ogg;codecs=opus','audio/webm'].find(t=>MediaRecorder.isTypeSupported(t));
-   recorder=new MediaRecorder(stream,mime?{mimeType:mime}:undefined);chunks=[];
-   recorder.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
-   recorder.onstop=()=>{recording=false;clearInterval(timerInterval);recordBtn.classList.remove('active');recordBtn.querySelector('span').textContent='ضبط زنده';recDot.classList.remove('active');recLabel.textContent='ضبط به پایان رسید';timerEl.textContent=formatTime(Math.floor((Date.now()-recordStarted)/1000));if(chunks.length){const blob=new Blob(chunks,{type:recorder.mimeType||'audio/webm'});if(objectUrl)URL.revokeObjectURL(objectUrl);objectUrl=URL.createObjectURL(blob);downloadLink.href=objectUrl;downloadLink.download='radio-recording.'+(blob.type.includes('ogg')?'ogg':'webm');downloadLink.classList.remove('disabled');message('ضبط آمادهٔ دانلود است.','success')}else message('هیچ داده‌ای دریافت نشد.','error')};
-   recorder.onerror=()=>message('خطا در ضبط.','error');recorder.start(1000);recording=true;recordStarted=Date.now();downloadLink.classList.add('disabled');recLabel.textContent='در حال ضبط پخش زنده';recDot.classList.add('active');recordBtn.classList.add('active');recordBtn.querySelector('span').textContent='پایان ضبط';message('ضبط زنده آغاز شد.','success');timerInterval=setInterval(()=>timerEl.textContent=formatTime(Math.floor((Date.now()-recordStarted)/1000)),500);
-  }catch(e){message('شروع ضبط ممکن نشد.','error')}
- });
-})();
-</script>
 </body>
 </html>
